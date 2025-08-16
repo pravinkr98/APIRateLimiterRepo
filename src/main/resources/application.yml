@@ -1,0 +1,73 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: api-rate-limiter
+  
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 2000ms
+      jedis:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+      # Add connection retry settings
+      connect-timeout: 5000ms
+      socket-timeout: 5000ms
+
+# Rate Limiting Configuration
+rate-limit:
+  # Default rate limit settings
+  default:
+    requests-per-minute: 60
+    requests-per-hour: 1000
+    requests-per-day: 10000
+  
+  # Custom rate limits for different endpoints
+  endpoints:
+    /api/public:
+      requests-per-minute: 120
+      requests-per-hour: 2000
+      requests-per-day: 20000
+    /api/premium:
+      requests-per-minute: 300
+      requests-per-hour: 5000
+      requests-per-day: 50000
+    /api/user-tier1:
+      requests-per-second: 3
+      requests-per-minute: 180
+      requests-per-hour: 3000
+      requests-per-day: 30000
+    /api/user-tier2:
+      requests-per-second: 5
+      requests-per-minute: 300
+      requests-per-hour: 5000
+      requests-per-day: 50000
+    /api/user-tier3:
+      requests-per-second: 10
+      requests-per-minute: 600
+      requests-per-hour: 10000
+      requests-per-day: 100000
+    /api/user-tier4:
+      requests-per-second: 15
+      requests-per-minute: 900
+      requests-per-hour: 15000
+      requests-per-day: 150000
+    /api/user-tier5:
+      requests-per-second: 20
+      requests-per-minute: 1200
+      requests-per-hour: 20000
+      requests-per-day: 200000
+
+# Logging configuration
+logging:
+  level:
+    com.apiratelimiter: DEBUG
+    org.springframework.data.redis: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
